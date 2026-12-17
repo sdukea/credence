@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Harbor State University — Transfer credit (fictional demo)</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+    <style>
+      body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; }
+      table { border-collapse: collapse; width: 100%; }
+      td, th { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Harbor State University: transfer credit</h1>
+      <p>A fictional university for the Credence demo. All rules below are demo data.</p>
+    </header>
+    <main>
+      <section id="equivalencies">
+        <h2>Published equivalencies, catalogue 2026–27 (from Northfield Community College)</h2>
+        <table id="eq-table"><thead><tr><th>Northfield course</th><th>Harbor State course</th><th>Status</th><th>Credits</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the transfer-credit desk</h2>
+        <p class="assistant-note">Your messages go to the AI provider you choose in the settings below. Do not enter your name, student ID or grades: the desk only needs course codes.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still read the table above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module">
+      import { CreditRules } from "./js/credit-rules.js";
+      const body = document.querySelector("#eq-table tbody");
+      for (const [code, r] of Object.entries(CreditRules.EQUIVALENCIES)) {
+        const tr = document.createElement("tr");
+        for (const v of [code, r.maps_to || "—", r.status, r.credits]) {
+          const td = document.createElement("td");
+          td.textContent = String(v);
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+    </script>
+  </body>
+</html>
