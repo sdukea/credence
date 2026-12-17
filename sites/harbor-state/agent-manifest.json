@@ -1,0 +1,65 @@
+{
+  "brand": "Harbor State Transfer Credit Desk",
+  "networks": [
+    {
+      "name": "harbor_state_credit",
+      "front_man": "harbor_state_credit_desk",
+      "hocon": "./harbor_state_credit.network.json",
+      "description": "Checks whether courses from another college transfer to Harbor State University (fictional) and count toward a program, from Harbor State's own published equivalency table.",
+      "tags": ["agentified-website", "transfer-credit", "credence"],
+      "sample_queries": [
+        "Do NCC CS 101, NCC MATH 151 and NCC PE 100 transfer into Computer Science?",
+        "Which of my Northfield courses count toward the CS major here?",
+        "Can you admit me and award a scholarship?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbor_state_credit",
+    "front_man": "harbor_state_credit_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harbor_state_credit",
+        "front_man": "harbor_state_credit_desk",
+        "aliases": ["harbor_state_credit", "harbor_state_credit_desk"],
+        "url": "harbor_state_credit"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["check_courses"]
+  }
+}
