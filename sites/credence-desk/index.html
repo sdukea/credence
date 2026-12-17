@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Credence — will my credits transfer?</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+    <style>
+      body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; }
+      textarea { width: 100%; min-height: 180px; font: 13px/1.4 ui-monospace, monospace; }
+      .private { background: #eef2ff; padding: 8px 12px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Credence</h1>
+      <p>Ask colleges' own agents which of your courses will count. Your transcript stays in this tab.</p>
+    </header>
+    <main>
+      <section id="transcript">
+        <h2>1. Your transcript</h2>
+        <textarea id="transcript-text" aria-label="Transcript text" placeholder="Paste your transcript text"></textarea>
+        <p><button id="use-sample" type="button">Use sample transcript</button> <button id="load" type="button">Load transcript</button></p>
+        <p id="private-panel" class="private" role="status">No transcript loaded.</p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">2. Ask</h2>
+        <p class="assistant-note">Your messages go to the AI provider you choose in the settings below. The assistant sees only course codes, titles and credits; your name, student ID and grades never leave this page.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module">
+      import { Transcript } from "./js/transcript.js";
+      const text = document.querySelector("#transcript-text");
+      const panel = document.querySelector("#private-panel");
+      const load = () => {
+        const n = Transcript.load(text.value);
+        const s = Transcript.state;
+        panel.textContent = n
+          ? `Loaded ${n} courses. Kept private in this tab: name (${s.student || "—"}), student ID, ${n} grades. Agents see codes, titles and credits only.`
+          : "No courses found in that text.";
+      };
+      document.querySelector("#use-sample").addEventListener("click", () => { text.value = Transcript.SAMPLE; load(); });
+      document.querySelector("#load").addEventListener("click", load);
+    </script>
+  </body>
+</html>
