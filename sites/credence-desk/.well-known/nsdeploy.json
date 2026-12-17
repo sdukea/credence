@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "credence_desk",
+      "front_man": "transfer_advisor",
+      "aliases": [
+        "credence_desk",
+        "transfer_advisor"
+      ],
+      "url": "credence_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

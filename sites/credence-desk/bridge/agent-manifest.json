@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "credence_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
