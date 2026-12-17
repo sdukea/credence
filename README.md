@@ -54,4 +54,6 @@ science. Which of my courses would count at Harbor State?"*
 
 ## License
 
-Third-party code and licenses are listed in [NOTICE](NOTICE).
+Credence is released under the [MIT License](LICENSE). The vendored runtime and scripts in
+`vendor/agentify-website/` and `sites/*/runtime/` remain under the Apache License 2.0;
+see [NOTICE](NOTICE).

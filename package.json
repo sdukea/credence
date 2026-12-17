@@ -2,6 +2,7 @@
   "name": "credence",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Federated, browser-run college agents for transfer-credit lookup, with client-side transcripts and consent-gated cross-origin calls",
   "type": "module",
   "engines": {
