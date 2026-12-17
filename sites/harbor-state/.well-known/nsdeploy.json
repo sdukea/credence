@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbor_state_credit",
+      "front_man": "harbor_state_credit_desk",
+      "aliases": [
+        "harbor_state_credit",
+        "harbor_state_credit_desk"
+      ],
+      "url": "harbor_state_credit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
