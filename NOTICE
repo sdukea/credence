@@ -1,0 +1,12 @@
+Credence
+
+This repository includes third-party software:
+
+- agentify-website skill (browser runtime, build scripts and templates) from the
+  Open Agentic Web Challenge repository, https://github.com/cognizant-ai-labs/agentic-web,
+  commit 5aa9057dbef821083660eedae26ed507f7c16784. Licensed under the Apache License 2.0.
+  Located in vendor/agentify-website/ and copied unchanged into sites/*/runtime/.
+  See vendor/agentify-website/VENDORED.md.
+
+All college names, course codes, equivalency tables and transcripts in sites/ are
+fictional demo data.
