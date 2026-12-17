@@ -1,0 +1,16 @@
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local logs (scripted router, serve_site --log)
+*.jsonl
+*.log
+
+# Private planning notes, kept out of the public repo
+RECOMMENDATION.md
+research/
